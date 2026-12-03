@@ -1,0 +1,5 @@
+# Contesto di build minimo. Senza questo file docker-compose build impacchetterebbe tutto il checkout:
+# logs/ (decine di MB, senza limite), new_ssl/, .env, .git.
+*
+!Dockerfile
+!conf/nginx.conf
