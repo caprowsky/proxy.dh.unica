@@ -105,6 +105,7 @@ docker logs dhunica_proxypass
 | `./nginx-certs.sh` | 🔐 Rinnovo **manuale** dei certificati Let's Encrypt | Solo per forzare un rinnovo: quello automatico e' gia' attivo |
 | `./scripts/install-certbot-deploy-hook.sh` | 🔐 (Re)installa il deploy hook di certbot | Dopo un reinstall del server o se l'hook viene perso |
 | `python3 scripts/check_ssl_expiry.py` | 📅 Scadenze di tutti i virtual host | Controllo periodico, produce `scripts/ssl_expiry_report.csv` |
+| `scripts/aggiorna-immagine.sh` | 🐳 Prova, applica e annulla un cambio dell'immagine di nginx | Nuova versione di nginx (vedi sotto) |
 
 ### Aggiungere un Nuovo Sito
 
@@ -144,6 +145,32 @@ mkdir -p ssl-proof/nuovo-dominio/
 ```bash
 ./nginx-reload.sh
 ```
+
+### Aggiornare l'immagine di nginx
+
+L'immagine è `nginx` ufficiale (Alpine), fissata per digest nel `Dockerfile`; `conf/nginx.conf` è copiato
+dentro l'immagine. **L'auto-deploy non ricostruisce l'immagine**: fa solo `git reset` e reload. Un cambio al
+`Dockerfile` o a `conf/nginx.conf` arriva in produzione soltanto con `scripts/aggiorna-immagine.sh applica`.
+
+1. Nel branch: nuovo tag e nuovo digest nel `Dockerfile`.
+2. Prova generale sul server, da un clone del branch (la produzione non viene toccata):
+   ```bash
+   git clone -b <branch> https://github.com/caprowsky/proxy.dh.unica.git /home/dhwp/proxy-prova
+   /home/dhwp/proxy-prova/scripts/aggiorna-immagine.sh prova
+   ```
+   Avvia un progetto compose a parte su `127.0.0.1:28080/28443` con l'immagine in uso, applica quella nuova,
+   torna indietro e confronta ogni passo con la produzione: codice e Location di ogni nome, certificato.
+3. Merge del PR. L'auto-deploy ricarica il container in uso, che resta com'è.
+4. Nella finestra concordata, dal checkout di produzione:
+   ```bash
+   cd /home/dhwp/proxy.dh.unica && scripts/aggiorna-immagine.sh applica
+   ```
+   Conserva l'immagine in uso con il tag `pre-nginx2root-20261203` (da cambiare in `TAG_PRIMA` al prossimo
+   aggiornamento), fa la foto, ricostruisce, ricrea il container (pochi secondi di fermo) e confronta.
+5. Se qualcosa non va: `scripts/aggiorna-immagine.sh rollback` rimette l'immagine conservata in pochi secondi.
+   Poi `git revert` del merge, altrimenti il prossimo `docker-compose build` ricostruisce la versione nuova.
+
+Foto e confronti finiscono in `logs/nginx2root/`, fuori da git.
 
 ### Monitoraggio e Debug
 
@@ -235,7 +262,8 @@ Gli indirizzi abbreviati (.145, .147, …) stanno tutti in 90.147.144.0/24.
 ```
 proxy.dh.unica/
 ├── 🐳 docker-compose.yml          # Configurazione container
-├── 📋 Dockerfile                  # Immagine nginx custom
+├── 📋 Dockerfile                  # nginx ufficiale fissato per digest
+├── ⚙️ conf/nginx.conf             # Configurazione principale, copiata nell'immagine
 ├── ⚙️ sites-enabled/              # Configurazioni nginx
 │   ├── dhunica.conf              # Dominio principale
 │   ├── *_dhunica.conf            # Sottoprogetti DH
