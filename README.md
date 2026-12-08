@@ -199,7 +199,7 @@ Elenco ricavato dai file in `sites-enabled/` e verificato il 2/11/2026. Per ogni
 
 - **35 host pubblici**, tutti in HTTPS; `doc.dh.unica.it` risponde 410 (dismesso il 13/11/2026)
 - **21 sottopercorsi** inoltrati a un backend diverso da quello dell'host
-- **8 VM backend** (da 90.147.144.145 a .180) e **3 container** sulla stessa macchina del proxy: `dh.unica_nginx`, `labimus_apache_1`, `almanaccostampasarda_mockup`
+- **8 VM backend** (da 90.147.144.145 a .180) e **4 container** sulla stessa macchina del proxy: `dh.unica_nginx`, `labimus_apache_1`, `almanaccostampasarda_mockup`, `villasor_anteprima`
 
 ### 📚 dh.unica.it (certificato wildcard DigiCert `*.dh.unica.it`)
 
@@ -227,7 +227,7 @@ Elenco ricavato dai file in `sites-enabled/` e verificato il 2/11/2026. Per ogni
 | https://mergin.dh.unica.it | .148:8086 (dhgeo) | |
 | https://musica.dh.unica.it | `dh.unica_nginx` | `/labimus` (`labimus_apache_1`), `/trajos` (.149:9000) |
 | https://risorse.dh.unica.it | .146:7000 | |
-| https://storia.dh.unica.it | `dh.unica_nginx` | `/storiedigitali` (.145:7000), `/archiviodigitalerisorgimento` (.145:8000), `/colonizzazioninterne` (.145:4000), `/risorse_omc` (.145:5000), `/risorse` (.145:6000), `/mediawiki` (.156:8000), `/asmsa` (.156:6000), `/ademprivia` (.156:5000), `/genovesi_cagliari` (.180:6000), `/luoghimemoriaeuropa` (.180:8000), `/almanaccostampasarda/` (`almanaccostampasarda_mockup`, con password) |
+| https://storia.dh.unica.it | `dh.unica_nginx` | `/storiedigitali` (.145:7000), `/archiviodigitalerisorgimento` (.145:8000), `/colonizzazioninterne` (.145:4000), `/risorse_omc` (.145:5000), `/risorse` (.145:6000), `/mediawiki` (.156:8000), `/asmsa` (.156:6000), `/ademprivia` (.156:5000), `/genovesi_cagliari` (.180:6000), `/luoghimemoriaeuropa` (.180:8000), `/almanaccostampasarda/` (`almanaccostampasarda_mockup`, con password), `/villasor/` (`villasor_anteprima`, noindex) |
 | https://studiericerche.dh.unica.it | `dh.unica_nginx` | |
 | https://ticket.dh.unica.it | `dh.unica_nginx` | |
 | https://xdams.dh.unica.it | `dh.unica_nginx` | `/xDams` (.149:80) |
