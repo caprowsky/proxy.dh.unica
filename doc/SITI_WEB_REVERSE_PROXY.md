@@ -58,6 +58,7 @@ Questo progetto implementa un reverse proxy bassu su **nginx** che gestisce il t
 | **https://storia.dh.unica.it/ademprivia** | `90.147.144.156:5000` | DH Sottopercorso | Dipartimento DSAS | DigiCert CA |
 | **https://storia.dh.unica.it/luoghimemoriaeuropa** | `90.147.144.180:8000` | DH Sottopercorso | Progetto Saturniana | DigiCert CA |
 | **https://storia.dh.unica.it/almanaccostampasarda** | `almanaccostampasarda_mockup:80` | DH Sottopercorso | Almanacco della Sardegna, mockup (con password) | DigiCert CA |
+| **https://storia.dh.unica.it/villasor** | `villasor_anteprima:80` | DH Sottopercorso | Villasor, dal DVD al web: anteprima del pilota (non elencata, noindex) | DigiCert CA |
 | **https://studiericerche.dh.unica.it** | `dh.unica_nginx:80` | DH Sottodominio | Studi e Ricerche | DigiCert CA |
 | **https://ticket.dh.unica.it** | `dh.unica_nginx:80` | DH Sottodominio | Sistema Ticketing | DigiCert CA |
 | **https://xdams.dh.unica.it** | `dh.unica_nginx:80` | DH Sottodominio | Sistema X-DAMS | DigiCert CA |
@@ -92,7 +93,7 @@ Alcuni siti hanno configurazioni per l'autenticazione HTTP Basic (attualmente co
 Il reverse proxy gestisce il traffico inoltrando le richieste dai domini pubblici ai server backend. La mappatura completa è visibile nella colonna "Destinazione Backend" della tabella principale.
 
 ### Tipi di Backend
-- **Container Docker Interni**: `dh.unica_nginx:80`, `labimus_apache_1:80`, `almanaccostampasarda_mockup:80`
+- **Container Docker Interni**: `dh.unica_nginx:80`, `labimus_apache_1:80`, `almanaccostampasarda_mockup:80`, `villasor_anteprima:80`
 - **Server Fisici Esterni**: Range IP 90.147.144.x con porte specifiche
 - **Bilanciamento**: Ogni URL pubblico ha una destinazione backend dedicata
 
